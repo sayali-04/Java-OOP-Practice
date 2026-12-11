@@ -1,7 +1,5 @@
 package com.practice.constructor_1;
-
 import java.util.Scanner;
-
 public class Book {
 
 	private int id;
@@ -10,6 +8,8 @@ public class Book {
 	private double price;
 	private int quantity;
 	private double book_total;
+	
+	Scanner sc=new Scanner(System.in);
 	
 	public Book() {
 		acceptDetails();
@@ -64,14 +64,16 @@ public class Book {
 	public void calculateTotal() {
 		setBook_total(getPrice()*getQuantity());
 	}
+	
 	public void acceptDetails() {
-		Scanner sc=new Scanner(System.in);
+
 		System.out.println("Enter the Book Id:");
 		setId(sc.nextInt());
+		sc.nextLine();
 		System.out.println("Enter the Book Name:");
-		setName(sc.next());
+		setName(sc.nextLine());
 		System.out.println("Enter the Book Author:");
-		setAuthor(sc.next());
+		setAuthor(sc.nextLine());
 		System.out.println("Enter the Book Price:");
 		setPrice(sc.nextDouble());
 		System.out.println("Enter the Book Quantity:");
